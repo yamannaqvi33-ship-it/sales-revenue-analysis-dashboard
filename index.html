@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales & Revenue Analysis Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#667085;--blue:#2563eb;--border:#e7eaf0;--green:#16a34a}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:1400px;margin:auto;padding:28px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+h1{margin:0;font-size:28px}.subtitle{color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}button,.file-label{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}.secondary{background:#eef2ff;color:#2445a8}
+input[type=file]{display:none}
+.filters{background:var(--card);border:1px solid var(--border);padding:16px;border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+label{font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}select{width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}.kpi small{color:var(--muted);font-weight:700}.kpi strong{display:block;font-size:28px;margin-top:8px}.kpi span{color:var(--green);font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:16px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}.card h2{font-size:16px;margin:0 0 15px}.chart-wrap{height:320px}
+.table-wrap{overflow:auto;max-height:350px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}th{color:var(--muted);position:sticky;top:0;background:#fff}
+.note{color:var(--muted);font-size:12px;margin-top:10px}
+@media(max-width:900px){.filters,.kpis,.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.container{padding:15px}header{display:block}.actions{margin-top:15px}.filters,.kpis,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div><h1>Sales & Revenue Analysis</h1><div class="subtitle">Interactive business dashboard for KPI tracking and sales insights</div></div>
+  <div class="actions">
+    <label class="file-label" for="fileInput">Import CSV / Excel</label>
+    <input id="fileInput" type="file" accept=".csv,.xlsx,.xls">
+    <button class="secondary" id="resetBtn">Reset Filters</button>
+  </div>
+</header>
+
+<section class="filters">
+  <div><label>Region</label><select id="regionFilter"><option value="All">All Regions</option></select></div>
+  <div><label>Category</label><select id="categoryFilter"><option value="All">All Categories</option></select></div>
+  <div><label>Product</label><select id="productFilter"><option value="All">All Products</option></select></div>
+  <div><label>Salesperson</label><select id="personFilter"><option value="All">All Salespeople</option></select></div>
+</section>
+
+<section class="kpis">
+  <div class="kpi"><small>Total Revenue</small><strong id="revenueKpi">₹0</strong><span>Net revenue after discount</span></div>
+  <div class="kpi"><small>Total Units Sold</small><strong id="unitsKpi">0</strong><span>Quantity sold</span></div>
+  <div class="kpi"><small>Total Orders</small><strong id="ordersKpi">0</strong><span>Transactions</span></div>
+  <div class="kpi"><small>Average Order Value</small><strong id="aovKpi">₹0</strong><span>Revenue ÷ orders</span></div>
+</section>
+
+<section class="grid">
+  <div class="card"><h2>Revenue Trend</h2><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+  <div class="card"><h2>Revenue by Category</h2><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></div>
+</section>
+<section class="grid">
+  <div class="card"><h2>Top 5 Products by Revenue</h2><div class="chart-wrap"><canvas id="productChart"></canvas></div></div>
+  <div class="card"><h2>Region Performance</h2><div class="chart-wrap"><canvas id="regionChart"></canvas></div></div>
+</section>
+
+<section class="card">
+  <h2>Sales Details</h2>
+  <div class="table-wrap"><table><thead><tr>
+    <th>Order ID</th><th>Date</th><th>Region</th><th>Product</th><th>Category</th><th>Qty</th><th>Revenue</th><th>Salesperson</th>
+  </tr></thead><tbody id="salesTable"></tbody></table></div>
+  <div class="note">Tip: Use the Import CSV / Excel button to load your own sales dataset. Expected columns: Order_ID, Order_Date, Region, Product, Category, Quantity, Unit_Price, Discount, Revenue, Salesperson.</div>
+</section>
+</div>
+
+<script>
+let data = [];
+let charts = {};
+
+const money = n => "₹" + Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+const num = n => Number(n || 0);
+function normalize(r){
+  const quantity = num(r.Quantity ?? r.quantity ?? r.Qty);
+  const unit = num(r.Unit_Price ?? r.unit_price ?? r.Price);
+  let discount = num(r.Discount ?? r.discount);
+  if(discount > 1) discount /= 100;
+  let revenue = num(r.Revenue ?? r.revenue ?? r.Sales);
+  if(!revenue) revenue = quantity * unit * (1-discount);
+  return {
+    Order_ID:String(r.Order_ID ?? r.OrderID ?? r.Order ?? ""),
+    Order_Date:String(r.Order_Date ?? r.Date ?? r.date ?? ""),
+    Region:String(r.Region ?? "Unknown"),
+    Product:String(r.Product ?? "Unknown"),
+    Category:String(r.Category ?? "Unknown"),
+    Quantity:quantity, Unit_Price:unit, Discount:discount,
+    Revenue:revenue, Salesperson:String(r.Salesperson ?? r.Sales_Person ?? "Unknown")
+  };
+}
+async function loadDefault(){
+  const res = await fetch("data/sales_data.csv");
+  const text = await res.text();
+  data = csvParse(text).map(normalize);
+  initFilters(); render();
+}
+function csvParse(text){
+  const lines=text.trim().split(/\r?\n/), headers=lines[0].split(",");
+  return lines.slice(1).map(line=>{
+    const vals=line.split(",");
+    return Object.fromEntries(headers.map((h,i)=>[h,vals[i]??""]));
+  });
+}
+function unique(field){return [...new Set(data.map(x=>x[field]).filter(Boolean))].sort();}
+function fill(id, values){
+  const s=document.getElementById(id), old=s.value || "All";
+  s.innerHTML='<option value="All">All</option>'+values.map(v=>`<option>${v}</option>`).join("");
+  if([...s.options].some(o=>o.value===old)) s.value=old;
+}
+function initFilters(){fill("regionFilter",unique("Region"));fill("categoryFilter",unique("Category"));fill("productFilter",unique("Product"));fill("personFilter",unique("Salesperson"))}
+function filtered(){
+  const f={Region:regionFilter.value,Category:categoryFilter.value,Product:productFilter.value,Salesperson:personFilter.value};
+  return data.filter(x=>Object.entries(f).every(([k,v])=>v==="All"||x[k]===v));
+}
+function group(arr, field){
+  const o={}; arr.forEach(x=>o[x[field]]=(o[x[field]]||0)+x.Revenue); return o;
+}
+function destroy(id){if(charts[id]) charts[id].destroy()}
+function render(){
+  const arr=filtered();
+  const revenue=arr.reduce((s,x)=>s+x.Revenue,0), units=arr.reduce((s,x)=>s+x.Quantity,0);
+  document.getElementById("revenueKpi").textContent=money(revenue);
+  document.getElementById("unitsKpi").textContent=units.toLocaleString("en-IN");
+  document.getElementById("ordersKpi").textContent=arr.length.toLocaleString("en-IN");
+  document.getElementById("aovKpi").textContent=money(arr.length?revenue/arr.length:0);
+  drawTrend(arr); drawCategory(arr); drawProducts(arr); drawRegions(arr); drawTable(arr);
+}
+function baseOpts(){return {responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}}}}
+function drawTrend(arr){
+  destroy("trend"); const g={}; arr.forEach(x=>{let m=x.Order_Date.slice(0,7);g[m]=(g[m]||0)+x.Revenue});
+  const labels=Object.keys(g).sort();
+  charts.trend=new Chart(trendChart,{type:"line",data:{labels,datasets:[{label:"Revenue",data:labels.map(k=>g[k]),tension:.3,fill:false}]},options:baseOpts()});
+}
+function drawCategory(arr){
+  destroy("cat");const g=group(arr,"Category"), labels=Object.keys(g);
+  charts.cat=new Chart(categoryChart,{type:"doughnut",data:{labels,datasets:[{data:labels.map(k=>g[k])}]},options:baseOpts()});
+}
+function drawProducts(arr){
+  destroy("prod");const g=group(arr,"Product"), labels=Object.keys(g).sort((a,b)=>g[b]-g[a]).slice(0,5);
+  charts.prod=new Chart(productChart,{type:"bar",data:{labels,datasets:[{label:"Revenue",data:labels.map(k=>g[k])}]},options:{...baseOpts(),indexAxis:"y"}});
+}
+function drawRegions(arr){
+  destroy("reg");const g=group(arr,"Region"), labels=Object.keys(g);
+  charts.reg=new Chart(regionChart,{type:"bar",data:{labels,datasets:[{label:"Revenue",data:labels.map(k=>g[k])}]},options:baseOpts()});
+}
+function drawTable(arr){
+  salesTable.innerHTML=arr.slice().sort((a,b)=>b.Revenue-a.Revenue).slice(0,50).map(x=>`<tr>
+  <td>${x.Order_ID}</td><td>${x.Order_Date}</td><td>${x.Region}</td><td>${x.Product}</td><td>${x.Category}</td>
+  <td>${x.Quantity}</td><td>${money(x.Revenue)}</td><td>${x.Salesperson}</td></tr>`).join("");
+}
+document.querySelectorAll("select").forEach(s=>s.addEventListener("change",render));
+resetBtn.addEventListener("click",()=>{document.querySelectorAll("select").forEach(s=>s.value="All");render()});
+fileInput.addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    if(file.name.toLowerCase().endsWith(".csv")) data=csvParse(ev.target.result).map(normalize);
+    else {const wb=XLSX.read(ev.target.result,{type:"array"});data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""}).map(normalize)}
+    initFilters();render();
+  };
+  reader.readAsArrayBuffer(file);
+});
+loadDefault();
+</script>
+</body>
+</html>
