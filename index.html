@@ -90,7 +90,7 @@ function normalize(r){
   };
 }
 async function loadDefault(){
-  const res = await fetch("data/sales_data.csv");
+  const res = await fetch("sales_data.csv");
   const text = await res.text();
   data = csvParse(text).map(normalize);
   initFilters(); render();
