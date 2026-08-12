@@ -1,0 +1,121 @@
+Order_ID,Order_Date,Region,Product,Category,Quantity,Unit_Price,Discount,Revenue,Salesperson
+S0001,2026-06-13,South,Wireless Headphones,Electronics,1,120,0.1,108.0,Diya
+S0002,2026-02-05,North,Wireless Headphones,Electronics,2,120,0.15,204.0,Aarav
+S0003,2026-01-24,South,Office Chair,Furniture,4,210,0,840,Anaya
+S0004,2026-06-16,West,USB-C Hub,Accessories,7,42,0.05,279.3,Rohan
+S0005,2026-03-13,East,Laptop Pro 14,Electronics,3,950,0.15,2422.5,Kabir
+S0006,2026-02-09,North,Office Chair,Furniture,6,210,0,1260,Meera
+S0007,2026-01-25,North,Monitor 27,Electronics,6,280,0.1,1512.0,Anaya
+S0008,2026-04-28,North,USB-C Hub,Accessories,2,42,0.15,71.4,Rohan
+S0009,2026-03-17,North,Desk Lamp,Furniture,6,48,0.05,273.6,Aarav
+S0010,2026-06-19,South,Office Chair,Furniture,5,210,0,1050,Aarav
+S0011,2026-04-08,South,Standing Desk,Furniture,8,390,0.1,2808.0,Kabir
+S0012,2026-04-01,South,Office Chair,Furniture,5,210,0,1050,Rohan
+S0013,2026-07-06,West,Office Chair,Furniture,3,210,0.15,535.5,Kabir
+S0014,2026-06-13,North,USB-C Hub,Accessories,4,42,0.1,151.2,Diya
+S0015,2026-07-30,East,Laptop Pro 14,Electronics,6,950,0.15,4845.0,Aarav
+S0016,2026-02-24,West,Desk Lamp,Furniture,6,48,0.05,273.6,Meera
+S0017,2026-06-14,South,Backpack,Accessories,3,55,0.1,148.5,Diya
+S0018,2026-07-10,West,USB-C Hub,Accessories,5,42,0.15,178.5,Kabir
+S0019,2026-02-26,North,Smartphone X,Electronics,8,720,0,5760,Aarav
+S0020,2026-02-09,West,Smartphone X,Electronics,7,720,0,5040,Meera
+S0021,2026-06-02,North,Backpack,Accessories,5,55,0,275,Anaya
+S0022,2026-05-18,East,Standing Desk,Furniture,6,390,0,2340,Meera
+S0023,2026-02-10,South,Backpack,Accessories,1,55,0.1,49.5,Rohan
+S0024,2026-01-28,East,Standing Desk,Furniture,4,390,0.05,1482.0,Diya
+S0025,2026-05-19,West,USB-C Hub,Accessories,1,42,0.1,37.8,Aarav
+S0026,2026-01-29,North,Monitor 27,Electronics,5,280,0.05,1330.0,Diya
+S0027,2026-05-26,North,Wireless Headphones,Electronics,2,120,0.15,204.0,Rohan
+S0028,2026-07-16,South,Smartphone X,Electronics,3,720,0.15,1836.0,Kabir
+S0029,2026-05-16,South,Desk Lamp,Furniture,7,48,0.05,319.2,Anaya
+S0030,2026-03-21,West,Notebook Set,Stationery,6,18,0.15,91.8,Aarav
+S0031,2026-03-05,North,Office Chair,Furniture,2,210,0.1,378.0,Rohan
+S0032,2026-05-22,North,Office Chair,Furniture,4,210,0,840,Anaya
+S0033,2026-06-11,North,Laptop Pro 14,Electronics,4,950,0,3800,Kabir
+S0034,2026-01-19,West,USB-C Hub,Accessories,4,42,0.1,151.2,Diya
+S0035,2026-05-19,West,Smartphone X,Electronics,8,720,0.05,5472.0,Meera
+S0036,2026-02-18,East,Wireless Headphones,Electronics,2,120,0.15,204.0,Meera
+S0037,2026-04-16,North,Backpack,Accessories,1,55,0,55,Meera
+S0038,2026-07-06,South,Monitor 27,Electronics,2,280,0.05,532.0,Diya
+S0039,2026-05-18,South,Backpack,Accessories,3,55,0.15,140.25,Kabir
+S0040,2026-04-29,North,Office Chair,Furniture,2,210,0.15,357.0,Aarav
+S0041,2026-06-16,South,USB-C Hub,Accessories,1,42,0,42,Diya
+S0042,2026-04-15,West,Backpack,Accessories,8,55,0.05,418.0,Aarav
+S0043,2026-02-12,East,Notebook Set,Stationery,1,18,0.15,15.3,Meera
+S0044,2026-03-15,South,Notebook Set,Stationery,8,18,0.05,136.8,Kabir
+S0045,2026-02-25,North,Laptop Pro 14,Electronics,1,950,0.1,855.0,Aarav
+S0046,2026-05-30,North,Backpack,Accessories,3,55,0,165,Diya
+S0047,2026-01-18,West,Desk Lamp,Furniture,2,48,0.05,91.2,Aarav
+S0048,2026-05-26,West,Office Chair,Furniture,1,210,0,210,Anaya
+S0049,2026-05-30,South,Desk Lamp,Furniture,6,48,0.1,259.2,Anaya
+S0050,2026-07-03,West,Monitor 27,Electronics,4,280,0.1,1008.0,Diya
+S0051,2026-06-21,North,Standing Desk,Furniture,8,390,0.1,2808.0,Aarav
+S0052,2026-04-28,South,Desk Lamp,Furniture,2,48,0,96,Rohan
+S0053,2026-03-09,South,Smartphone X,Electronics,6,720,0,4320,Kabir
+S0054,2026-03-14,North,Smartphone X,Electronics,8,720,0.1,5184.0,Anaya
+S0055,2026-07-29,South,USB-C Hub,Accessories,5,42,0,210,Kabir
+S0056,2026-01-30,East,Wireless Headphones,Electronics,3,120,0.1,324.0,Rohan
+S0057,2026-02-23,West,Monitor 27,Electronics,4,280,0.1,1008.0,Kabir
+S0058,2026-01-14,North,Wireless Headphones,Electronics,7,120,0.1,756.0,Aarav
+S0059,2026-03-27,West,Smartphone X,Electronics,5,720,0.05,3420.0,Rohan
+S0060,2026-06-30,North,Notebook Set,Stationery,1,18,0,18,Anaya
+S0061,2026-02-08,South,USB-C Hub,Accessories,1,42,0.1,37.8,Meera
+S0062,2026-02-02,North,Laptop Pro 14,Electronics,5,950,0.1,4275.0,Kabir
+S0063,2026-02-23,West,Office Chair,Furniture,2,210,0.1,378.0,Rohan
+S0064,2026-07-11,South,Smartphone X,Electronics,4,720,0.05,2736.0,Meera
+S0065,2026-01-07,South,Smartphone X,Electronics,6,720,0.15,3672.0,Kabir
+S0066,2026-02-10,West,Wireless Headphones,Electronics,7,120,0,840,Diya
+S0067,2026-02-21,South,Backpack,Accessories,6,55,0.1,297.0,Diya
+S0068,2026-01-07,East,Office Chair,Furniture,7,210,0.1,1323.0,Aarav
+S0069,2026-07-17,East,Standing Desk,Furniture,6,390,0.15,1989.0,Aarav
+S0070,2026-01-30,North,Standing Desk,Furniture,3,390,0.1,1053.0,Aarav
+S0071,2026-06-02,West,Notebook Set,Stationery,6,18,0.1,97.2,Rohan
+S0072,2026-05-11,East,Wireless Headphones,Electronics,7,120,0.05,798.0,Aarav
+S0073,2026-07-01,East,Notebook Set,Stationery,1,18,0.05,17.1,Meera
+S0074,2026-01-18,East,Monitor 27,Electronics,6,280,0,1680,Rohan
+S0075,2026-03-21,East,Notebook Set,Stationery,6,18,0.15,91.8,Rohan
+S0076,2026-02-02,South,Office Chair,Furniture,7,210,0.15,1249.5,Rohan
+S0077,2026-05-26,East,Standing Desk,Furniture,7,390,0,2730,Kabir
+S0078,2026-02-23,West,Notebook Set,Stationery,6,18,0.15,91.8,Meera
+S0079,2026-06-22,North,Office Chair,Furniture,8,210,0.05,1596.0,Kabir
+S0080,2026-05-12,South,Desk Lamp,Furniture,6,48,0,288,Anaya
+S0081,2026-03-21,North,Office Chair,Furniture,4,210,0.05,798.0,Aarav
+S0082,2026-03-04,West,Backpack,Accessories,2,55,0.15,93.5,Anaya
+S0083,2026-05-28,West,Office Chair,Furniture,7,210,0.15,1249.5,Diya
+S0084,2026-02-07,South,Laptop Pro 14,Electronics,2,950,0.15,1615.0,Diya
+S0085,2026-07-25,South,USB-C Hub,Accessories,8,42,0,336,Aarav
+S0086,2026-04-27,West,Smartphone X,Electronics,8,720,0.1,5184.0,Rohan
+S0087,2026-07-28,South,USB-C Hub,Accessories,7,42,0.15,249.9,Anaya
+S0088,2026-05-02,East,Backpack,Accessories,5,55,0.05,261.25,Rohan
+S0089,2026-05-05,North,Office Chair,Furniture,5,210,0.15,892.5,Anaya
+S0090,2026-03-15,East,Office Chair,Furniture,5,210,0.1,945.0,Rohan
+S0091,2026-01-21,West,Smartphone X,Electronics,3,720,0.05,2052.0,Anaya
+S0092,2026-02-09,West,Office Chair,Furniture,2,210,0.15,357.0,Kabir
+S0093,2026-05-19,South,Backpack,Accessories,7,55,0,385,Meera
+S0094,2026-04-10,West,Desk Lamp,Furniture,1,48,0.15,40.8,Aarav
+S0095,2026-04-01,South,Standing Desk,Furniture,7,390,0.15,2320.5,Meera
+S0096,2026-02-26,North,Standing Desk,Furniture,7,390,0.15,2320.5,Meera
+S0097,2026-03-28,South,Notebook Set,Stationery,3,18,0.15,45.9,Rohan
+S0098,2026-05-17,North,Laptop Pro 14,Electronics,7,950,0,6650,Anaya
+S0099,2026-04-20,North,Smartphone X,Electronics,8,720,0.05,5472.0,Kabir
+S0100,2026-04-08,East,Monitor 27,Electronics,4,280,0.15,952.0,Kabir
+S0101,2026-07-14,East,Notebook Set,Stationery,5,18,0.15,76.5,Aarav
+S0102,2026-05-01,South,Laptop Pro 14,Electronics,1,950,0.1,855.0,Anaya
+S0103,2026-01-18,South,Laptop Pro 14,Electronics,1,950,0.05,902.5,Aarav
+S0104,2026-06-09,West,Smartphone X,Electronics,4,720,0.05,2736.0,Anaya
+S0105,2026-01-30,East,Desk Lamp,Furniture,4,48,0.15,163.2,Kabir
+S0106,2026-02-12,East,Desk Lamp,Furniture,2,48,0.05,91.2,Aarav
+S0107,2026-05-29,West,Laptop Pro 14,Electronics,5,950,0.15,4037.5,Anaya
+S0108,2026-02-20,East,Wireless Headphones,Electronics,4,120,0,480,Anaya
+S0109,2026-06-03,West,Wireless Headphones,Electronics,1,120,0.1,108.0,Anaya
+S0110,2026-04-05,West,Wireless Headphones,Electronics,6,120,0,720,Meera
+S0111,2026-01-28,South,Notebook Set,Stationery,6,18,0.15,91.8,Meera
+S0112,2026-02-15,West,USB-C Hub,Accessories,5,42,0.15,178.5,Meera
+S0113,2026-07-31,South,Desk Lamp,Furniture,5,48,0.1,216.0,Aarav
+S0114,2026-03-13,West,Backpack,Accessories,4,55,0.15,187.0,Kabir
+S0115,2026-01-08,West,Backpack,Accessories,6,55,0.05,313.5,Diya
+S0116,2026-04-01,East,Standing Desk,Furniture,6,390,0.1,2106.0,Rohan
+S0117,2026-01-03,South,USB-C Hub,Accessories,4,42,0,168,Anaya
+S0118,2026-04-15,West,Backpack,Accessories,4,55,0.15,187.0,Meera
+S0119,2026-07-22,South,Laptop Pro 14,Electronics,2,950,0.1,1710.0,Meera
+S0120,2026-06-27,West,Office Chair,Furniture,5,210,0.1,945.0,Rohan
